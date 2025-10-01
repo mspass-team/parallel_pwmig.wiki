@@ -31,6 +31,7 @@ make
 ## Possible issues
 1.  Make sure you build mspass and parallel_pwmig with the same python environment.  Environments are an important tool for maintaining a local code base, but it is easy to make the mistake of using an existing, compiled copy of MsPASS that was built with a different environment than the one you are trying to parallel_pwmig with. 
 2.  More subtle is the fact that parallel_pwmig and mspass share some common, open source libraries.   The standard cmake configuration will create duplicate copies of some compiled libraries (e.g. boost and gsl) that may cause linking problems.   cmake has an elaborate system for finding packages.  So hacking may be required to get all the components to link.
+3.  A corollary of 3 for mspass-team members is that the files in cxx and cxx/cmake need to be consistent with files of the same name in mspass/cxx and mspass/cxx/cmake.  I've had compile and linking errors from having them download different releases of packages like pybind11.   
 
 ## Install as a python package
 
