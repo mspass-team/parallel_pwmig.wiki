@@ -28,7 +28,13 @@ There are two solutions to this issue for either package that are system depende
 In either case, you should set two environment variables for the shell you used to build mspass and pwmig:
 
 1.  Set `CMAKE_INSTALL_PREFIX` to the install directory you created or found for boost.  That is, the directory `$CMAKE_INSTALL_PREFIX/boost` should resolve to show include and lib directories for the package. 
-2.  Set `GSL_ROOT` to the top level directory where you installed or found GSL.   
+2.  Set `GSL_ROOT` to the top level directory where you installed or found GSL.
+
+There are other package dependencies in building this package that enter through mspass and/or this one.  You should keep a log file of the build process with cmake below by using a log file.   A simple way to do that for any unix system is to use the script command.   e.g. 
+```
+script pwmigbuild.log
+```
+A known example of related package issues is the `openblas` package.   If you are on an hpc system using lmod (module) make sure the modules loaded remain consistent during and after the build process.   
 
 ### Step 3:  install local copy of MsPASS
 
